@@ -49,6 +49,16 @@ const config = {
 function assertRequiredConfig() {
   const missing = [];
 
+  if (!config.openaiApiKey) {
+    missing.push("OPENAI_API_KEY");
+  }
+
+  return missing;
+}
+
+function getMissingWhatsAppConfig() {
+  const missing = [];
+
   if (!config.webhookVerifyToken) {
     missing.push("WEBHOOK_VERIFY_TOKEN");
   }
@@ -61,14 +71,11 @@ function assertRequiredConfig() {
     missing.push("WHATSAPP_PHONE_NUMBER_ID");
   }
 
-  if (!config.openaiApiKey) {
-    missing.push("OPENAI_API_KEY");
-  }
-
   return missing;
 }
 
 module.exports = {
   config,
-  assertRequiredConfig
+  assertRequiredConfig,
+  getMissingWhatsAppConfig
 };

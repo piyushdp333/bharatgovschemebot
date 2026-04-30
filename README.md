@@ -1,27 +1,28 @@
-# Bharat Scheme WhatsApp Bot
+# Bharat Scheme Navigator
 
-This project turns the `Bharat-Scheme Navigator (2026)` prompt into a working WhatsApp AI chatbot.
+This project turns the `Bharat-Scheme Navigator (2026)` prompt into a public AI chatbot on the web, with optional WhatsApp support.
 
-It does three things:
+It now does three things:
 
-1. Receives WhatsApp messages through a Meta webhook
-2. Sends the citizen's question to OpenAI with your Bharat-Scheme rules
-3. Replies on WhatsApp with a structured scheme answer
+1. Serves a public chat website anyone can open in a browser
+2. Sends the user's question to OpenAI with your Bharat-Scheme rules
+3. Optionally replies on WhatsApp through a Meta webhook
 
 ## What Is Included
 
-- `src/server.js` - webhook server
+- `src/server.js` - web server, chat API, and WhatsApp webhook
 - `src/openai.js` - OpenAI Responses API call
 - `src/whatsapp.js` - WhatsApp send-message helper
 - `src/prompt.js` - Bharat-Scheme Navigator system instructions
+- `src/public/` - public web chat interface
 - `.env.example` - required secrets and configuration
 
 ## Requirements
 
 - Node.js 18 or newer
-- A Meta developer app with WhatsApp Cloud API access
 - An OpenAI API key
-- A public HTTPS URL for your webhook during setup
+- A public HTTPS URL for deployment
+- A Meta developer app only if you also want WhatsApp
 
 ## Setup
 
@@ -31,9 +32,6 @@ Create a `.env` file in the project root and copy values from `.env.example`.
 
 Required values:
 
-- `WEBHOOK_VERIFY_TOKEN`
-- `WHATSAPP_ACCESS_TOKEN`
-- `WHATSAPP_PHONE_NUMBER_ID`
 - `OPENAI_API_KEY`
 
 Optional values:
@@ -41,12 +39,15 @@ Optional values:
 - `PORT`
 - `OPENAI_MODEL`
 - `OPENAI_USE_WEB_SEARCH`
+- `WEBHOOK_VERIFY_TOKEN`
+- `WHATSAPP_ACCESS_TOKEN`
+- `WHATSAPP_PHONE_NUMBER_ID`
 
 Recommended default model:
 
 - `gpt-5.4-mini`
 
-The OpenAI models page currently recommends `gpt-5.4` when you want the flagship model and notes that the latest models support the Responses API and web search:
+The OpenAI models page documents current model options for the API:
 [OpenAI Models](https://developers.openai.com/api/docs/models)
 
 ### 2. Start the server
@@ -60,6 +61,31 @@ node src/server.js
 Health check:
 
 [http://localhost:3000/health](http://localhost:3000/health)
+
+Public chat page:
+
+[http://localhost:3000/](http://localhost:3000/)
+
+## Public Web Deploy On Render
+
+Use these Render values:
+
+- `Runtime`: `Node`
+- `Build Command`: leave blank
+- `Start Command`: `node src/server.js`
+- `Root Directory`: leave blank
+
+Required Render environment variables for the public web bot:
+
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL=gpt-5.4-mini`
+- `OPENAI_USE_WEB_SEARCH=true`
+
+After deploy, anyone can open your Render URL and use the bot in a browser.
+
+## Optional WhatsApp Setup
+
+If you also want WhatsApp, keep reading. The web bot works without these steps.
 
 ### 3. Expose your local server
 
@@ -121,14 +147,17 @@ When creating the web service on Render, use:
 
 ### Render environment variables
 
-Add these in the Render dashboard:
+For the public web bot:
 
 - `OPENAI_API_KEY`
+- `OPENAI_MODEL=gpt-5.4-mini`
+- `OPENAI_USE_WEB_SEARCH=true`
+
+If you also want WhatsApp:
+
 - `WHATSAPP_ACCESS_TOKEN`
 - `WHATSAPP_PHONE_NUMBER_ID`
 - `WEBHOOK_VERIFY_TOKEN`
-- `OPENAI_MODEL=gpt-5.4-mini`
-- `OPENAI_USE_WEB_SEARCH=true`
 
 You do not need to set `PORT` manually unless you want to override it.
 
@@ -150,6 +179,7 @@ The bot is configured to:
 ## Important Notes
 
 - This starter keeps short conversation history only in memory. Restarting the server clears it.
+- The public web version uses a simple cookie-based session to keep short chat context.
 - The webhook server currently handles text and basic interactive replies.
 - The project uses Node's built-in `fetch`, so no external packages are required.
 - If your OpenAI account or selected model does not allow web-search tools, set `OPENAI_USE_WEB_SEARCH=false` until you switch to a compatible model.
