@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bharat Scheme Navigator</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Public AI Scheme Guide</p>
+        <h1>Bharat Scheme Navigator</h1>
+        <p class="lede">
+          Ask about Indian government schemes in plain language. The assistant is designed to
+          verify live information and guide users using official sources.
+        </p>
+        <div class="hero-notes">
+          <span>2026-first answers</span>
+          <span>Official-source focused</span>
+          <span>Privacy-aware eligibility help</span>
+        </div>
+      </section>
+
+      <section class="chat-card">
+        <div class="notice">
+          Share only non-sensitive details like age, state, occupation, gender, and income category.
+          Do not enter Aadhaar, PAN, bank numbers, or passwords.
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite">
+          <article class="message assistant">
+            <p>
+              Ask about a scheme, compare benefits, or check likely eligibility. Example:
+              <strong>Which schemes are available for a low-income student in Bihar?</strong>
+            </p>
+          </article>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="prompt">Ask your question</label>
+          <textarea
+            id="prompt"
+            name="prompt"
+            rows="4"
+            maxlength="4000"
+            placeholder="Type your question here..."
+            required
+          ></textarea>
+          <div class="composer-actions">
+            <p id="status" class="status">Ready</p>
+            <button id="send" type="submit">Ask Navigator</button>
+          </div>
+        </form>
+      </section>
+
+      <p class="credit">Developed by Piyush Prajapati (Software Engineer)</p>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
